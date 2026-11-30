@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
   output: "export",
   basePath,
   images: { unoptimized: true },
+  // Stops Next's build from handing an upgrade to an AI agent; upgrades come as pinned, tested PRs.
+  experimental: { agentUpgrade: false },
   // @coinbase/cdp-sdk (pulled in transitively by wagmi's Coinbase connector,
   // via RainbowKit) ships optional dynamic imports for packages that aren't
   // installed (@x402/*). They're never actually reached at runtime, but
