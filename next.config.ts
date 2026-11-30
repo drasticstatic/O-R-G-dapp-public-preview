@@ -17,6 +17,10 @@ const nextConfig: NextConfig = {
   // uses. They're never reached at runtime; ignoring them keeps webpack from
   // resolving and bundling them during the build.
   webpack: (config) => {
+    // The Coinbase Wallet and Base Account SDKs (optional connectors in wagmi and AppKit) ship a
+    // third-party analytics client. AppKit runs with enableCoinbase and enableBaseAccount off, so
+    // they're kept out of the bundle entirely, as in psychedelic-policy-reform-dapp.
+    config.resolve.alias = { ...config.resolve.alias, "@coinbase/wallet-sdk": false, "@base-org/account": false, "cbw-sdk": false };
     config.plugins.push(
       new webpack.IgnorePlugin({
         resourceRegExp: /^@x402\//,

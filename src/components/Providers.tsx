@@ -39,6 +39,11 @@ const appKit = typeof window === "undefined" ? null : createAppKit({
     send: false,
     history: false,
   },
+  // No Coinbase or Base Account SDKs, as in psychedelic-policy-reform-dapp: they ship a third-party
+  // analytics client, and next.config.ts aliases them out of the bundle. Coinbase Wallet still
+  // connects through its extension or WalletConnect.
+  enableCoinbase: false,
+  enableBaseAccount: false,
   themeMode: WALLET_THEMES.night.mode,
   themeVariables: WALLET_THEMES.night.vars,
 });
