@@ -2,12 +2,11 @@
 
 import Link from "next/link";
 
-import { useAccount } from "wagmi";
-import { ConnectButton } from "@rainbow-me/rainbowkit";
+import { useConnection } from "wagmi";
 import { PageHeader, Section, Card } from "@/components/Page";
 
 export default function JoinPage() {
-  const { isConnected, address } = useAccount();
+  const { isConnected, address } = useConnection();
 
   return (
     <div>
@@ -25,7 +24,7 @@ export default function JoinPage() {
             membership yet.
           </p>
           <div className="mt-4">
-            <ConnectButton />
+            <appkit-button />
           </div>
           {isConnected && address && (
             <p className="mt-4 break-all text-xs text-foreground/50">

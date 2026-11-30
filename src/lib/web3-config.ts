@@ -1,20 +1,25 @@
-import { getDefaultConfig } from "@rainbow-me/rainbowkit";
-import { mainnet, sepolia } from "wagmi/chains";
+import { WagmiAdapter } from "@reown/appkit-adapter-wagmi";
+import { mainnet, sepolia, type AppKitNetwork } from "@reown/appkit/networks";
 
 // WalletConnect requires a real project ID before this goes live — get one
 // free at https://cloud.reown.com and set NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID
 // in the deploy workflow / .env.local. The fallback below is a public demo
 // ID and is rate-limited; wallet connections will be unreliable until swapped.
-const walletConnectProjectId =
+export const walletConnectProjectId =
   process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID ||
   "00000000000000000000000000000000";
 
-export const wagmiConfig = getDefaultConfig({
-  appName: "O-R-G — Octagon Research Group and Spirituality Centers",
+export const networks: [AppKitNetwork, ...AppKitNetwork[]] = [mainnet, sepolia];
+
+// wagmi 3 through Reown AppKit's adapter: RainbowKit 2.x declares wagmi ^2 only, while
+// @reown/appkit-adapter-wagmi 2.0.0 declares wagmi >=3. The adapter builds the config the hooks read.
+export const wagmiAdapter = new WagmiAdapter({
+  networks,
   projectId: walletConnectProjectId,
-  chains: [mainnet, sepolia],
   ssr: true,
 });
+
+export const wagmiConfig = wagmiAdapter.wagmiConfig;
 
 // Donation / gifts wallet address — placeholder until ORG designates and
 // verifies a real treasury address. Do not treat this as a live address.

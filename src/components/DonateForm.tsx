@@ -2,16 +2,15 @@
 
 import { useState } from "react";
 import { parseEther } from "viem";
-import { useAccount, useSendTransaction, useWaitForTransactionReceipt } from "wagmi";
-import { ConnectButton } from "@rainbow-me/rainbowkit";
+import { useConnection, useSendTransaction, useWaitForTransactionReceipt } from "wagmi";
 import { DONATION_ADDRESS, DONATION_ADDRESS_IS_PLACEHOLDER } from "@/lib/web3-config";
 
 const PRESET_AMOUNTS = ["0.01", "0.05", "0.1"];
 
 export function DonateForm() {
-  const { isConnected } = useAccount();
+  const { isConnected } = useConnection();
   const [amount, setAmount] = useState("0.05");
-  const { sendTransaction, data: hash, isPending, error } = useSendTransaction();
+  const { mutate: sendTransaction, data: hash, isPending, error } = useSendTransaction();
   const { isLoading: isConfirming, isSuccess } = useWaitForTransactionReceipt({ hash });
 
   return (
@@ -33,7 +32,7 @@ export function DonateForm() {
 
       {!isConnected ? (
         <div className="mt-4">
-          <ConnectButton />
+          <appkit-button />
         </div>
       ) : (
         <div className="mt-4 space-y-3">

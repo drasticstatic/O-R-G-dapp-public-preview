@@ -68,7 +68,7 @@ enforcement — see [`scripts/README.md`](./scripts/README.md) if present, or
 src/app/         Next.js App Router pages (About, Beliefs, Community, Infrastructure,
                   Research, Legal, Future Ideas, Give, Join, Home)
 src/components/  Header/Footer, web3 Providers, DonateForm, shared page layout
-src/lib/         wagmi/RainbowKit config, nav data
+src/lib/         wagmi/Reown AppKit config, nav data
 public/          Static assets
 ```
 

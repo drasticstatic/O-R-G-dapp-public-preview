@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { SHEET_ORDER, sectionById } from "@/lib/sections";
 import { OctagonMark } from "@/components/OctagonMark";
 import { ArrivalControls } from "@/components/ArrivalControls";
@@ -59,7 +58,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           <ArrivalControls />
           <div className="hidden md:block">
-            <ConnectButton showBalance={false} chainStatus="none" accountStatus="avatar" />
+            <appkit-button balance="hide" size="sm" />
           </div>
           <button
             type="button"
@@ -118,7 +117,7 @@ export function Header() {
             </li>
           </ul>
           <div className="pt-3 md:hidden">
-            <ConnectButton showBalance={false} chainStatus="none" />
+            <appkit-button balance="hide" />
           </div>
         </nav>
       )}

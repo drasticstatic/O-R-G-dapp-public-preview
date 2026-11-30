@@ -12,17 +12,17 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   // Stops Next's build from handing an upgrade to an AI agent; upgrades come as pinned, tested PRs.
   experimental: { agentUpgrade: false },
-  // @coinbase/cdp-sdk (pulled in transitively by wagmi's Coinbase connector,
-  // via RainbowKit) ships optional dynamic imports for packages that aren't
-  // installed (@x402/*). They're never actually reached at runtime, but
-  // webpack still tries to resolve them during the SSR build — ignore them.
+  // @coinbase/cdp-sdk (pulled in transitively by the Base Account connector,
+  // via Reown AppKit) imports x402 payment packages (@x402/*) this site never
+  // uses. They're never reached at runtime; ignoring them keeps webpack from
+  // resolving and bundling them during the build.
   webpack: (config) => {
     config.plugins.push(
       new webpack.IgnorePlugin({
         resourceRegExp: /^@x402\//,
       }),
-      // MetaMask's SDK (also via wagmi) optionally imports React Native's storage, which never
-      // exists in a browser build; webpack only warned about it. Same treatment as @x402 above.
+      // React Native's storage never exists in a browser build (wagmi 2's MetaMask SDK imported
+      // it; WalletConnect's storage still names it). Same treatment as @x402 above.
       new webpack.IgnorePlugin({
         resourceRegExp: /^@react-native-async-storage\/async-storage$/,
       })
